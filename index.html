@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ถาดคลื่นจำลอง</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <h1>ถาดคลื่นจำลอง (Ripple Tank)</h1>
+    <main>
+        <section>
+            <canvas id="tank" width="300" height="200" role="img" aria-label="ภาพจำลองคลื่นผิวน้ำ ขนาด 0.6 × 0.4 เมตร"></canvas>
+            <p>
+                <button id="play">หยุดชั่วคราว</button> <button id="reset">เริ่มเวลาใหม่</button> <span id="clock"></span>
+            </p>
+            <p id="info"></p>
+            <p class="note">แบบจำลองเพื่อการเรียนรู้ ไม่รวมการสะท้อน ความหนืด และความลึกของน้ำ</p>
+        </section>
+        <section>
+            <label>การทดลอง
+                <select id="mode">
+                    <option value="int">การแทรกสอด</option>
+                    <option value="diff">การเลี้ยวเบน</option>
+                </select>
+            </label>
+            <label>ความถี่ 
+                <output id="fOut"></output> Hz
+                <input type="range" id="f" min="1" max="10" step="0.01" value="5">
+            </label>
+            <label>ความยาวคลื่น 
+                <output id="lambdaOut"></output> m
+                <input type="range" id="lambda" min="0.02" max="0.1" step="0.001" value="0.04">
+            </label>
+            <label class="check">
+                <input type="checkbox" id="fixed">คงอัตราเร็วคลื่น
+            </label>
+            <label>แอมพลิจูด (แหล่งที่ 1 หรือคลื่นตกกระทบ) 
+                <output id="a1Out"></output> mm
+                <input type="range" id="a1" min="1" max="10" step="0.5" value="5">
+            </label>
+            <label>ความเร็วการเล่น
+                 <output id="speedOut"></output> เท่า
+                 <input type="range" id="speed" min="0.05" max="1" step="0.05" value="0.25">
+            </label>
+            <div data-mode="int">
+                <label>แอมพลิจูดแหล่งที่ 2 
+                    <output id="a2Out"></output> mm
+                    <input type="range" id="a2" min="1" max="10" step="0.5" value="5">
+                </label>
+                <label>ระยะห่างแหล่งกำเนิด 
+                    <output id="sepOut"></output> m
+                    <input type="range" id="sep" min="0.02" max="0.2" step="0.005" value="0.1">
+                </label>
+                <label>ความต่างเฟส 
+                    <output id="phaseOut"></output> องศา
+                    <input type="range" id="phase" min="0" max="360" step="1" value="0">
+                </label>
+                <p>
+                    <button data-set="phase:0">เฟสตรงกัน</button> 
+                    <button data-set="phase:180">เฟสตรงข้าม</button>
+                </p>
+                <label>ภาพที่แสดง
+                    <select id="view">
+                        <option value="total">คลื่นรวม</option>
+                        <option value="s1">แหล่งที่ 1</option>
+                        <option value="s2">แหล่งที่ 2</option>
+                        <option value="amp">แผนที่แอมพลิจูดรวม</option>
+                    </select>
+                </label>
+                <label class="check">
+                    <input type="checkbox" id="lines">แสดงบัพ (ชมพู) และปฏิบัพ (เหลือง)
+                </label>
+                <label>เกณฑ์จำแนก 
+                    <output id="tolOut"></output> เท่าของ A1+A2
+                    <input type="range" id="tol" min="0.02" max="0.25" step="0.01" value="0.1">
+                </label>
+            </div>
+            <div data-mode="diff" hidden>
+                <label>ความกว้างช่องเปิด 
+                    <output id="dOut"></output> m
+                    <input type="range" id="d" min="0.01" max="0.3" step="0.001" value="0.04">
+                </label>
+                <p>
+                    <button data-set="d:6">d ≫ λ</button> 
+                    <button data-set="d:2">d &gt; λ</button> 
+                    <button data-set="d:1">d ≈ λ</button> 
+                    <button data-set="d:0.5">d &lt; λ</button>
+                </p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

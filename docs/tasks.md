@@ -1,0 +1,7 @@
+- [x] โครงสร้างเว็บ, controls, คลื่นตามเวลา
+- [x] physics engine และ unit tests
+- [ ] ทดสอบใน browser และ responsive (ครอบคลุมการแทรกสอด/เลี้ยวเบน)
+- [ ] แสดง/ซ่อนแนวหน้าคลื่น
+- [ ] บันทึกผลการทดลอง (Phase 5)
+- [ ] docs/requirements.md, architecture.md, implementation-plan.md
+- [ ] deploy
